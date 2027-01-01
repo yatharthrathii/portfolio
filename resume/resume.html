@@ -237,9 +237,9 @@
     <section>
       <h2>Summary</h2>
       <p>
-        Full Stack Developer with 1+ years of experience in TypeScript, Node.js (NestJS), React and Next.js with PostgreSQL. Ships features
-        on two live travel platforms, from booking UI to payment-failure fixes, cancellations and background jobs, and built modules for a
-        multi-tenant HR and payroll SaaS. Earlier hired and led a four-person React Native team.
+        Full Stack Developer with 1+ years of experience in TypeScript, Node.js (NestJS), React, Next.js and PostgreSQL. I have worked on two
+        live travel platforms: booking UI, cancellations, payment fixes and background jobs. I also built modules for a multi-tenant HR and
+        payroll SaaS. Before this I hired and led a four-person React Native team.
       </p>
     </section>
 
@@ -261,9 +261,9 @@
         </div>
         <ul>
           <li><strong>Booking website:</strong> built most of the flight and hotel booking UI and co-built the NestJS API for a travel company's first online booking channel, live since Aug 2026.</li>
-          <li><strong>Payment failure root cause:</strong> traced a payment that went through without a confirmed booking to a stale fare reference, wrote the RCA and shipped the fix with regression tests.</li>
+          <li><strong>Payment fix:</strong> found why a payment could go through without a confirmed booking (a stale fare reference), wrote the RCA and shipped the fix with regression tests.</li>
           <li><strong>Cancellations and holds:</strong> built full and partial cancellation, polling the supplier with backoff (5 min to 6 h) as it has no webhook, plus seat and price holds.<br /><span class="out"><b>Outcome:</b> travellers see "cancelled" only after the airline confirms, and two buyers can no longer hold the same seat.</span></li>
-          <li><strong>Payments and reliability:</strong> fixed round trips refunding the full fare after one leg ticketed, built pay-then-hold refunds where only "book" or "refund" can win, and put 10 scheduled jobs behind one on/off switch with an audit trail.</li>
+          <li><strong>Payments and reliability:</strong> fixed refunds for round trips where only one leg was ticketed, made sure a booking is either confirmed or refunded and never both, and put 10 scheduled jobs behind one on/off switch with an audit trail.</li>
           <li><strong>Staff tools:</strong> 7 backend modules (47 REST endpoints), incl. the admin bookings console, abandoned-booking recovery by WhatsApp and email, and lock-screen call alerts on the staff PWA.</li>
           <li><strong>B2B travel CMS (live):</strong> page editor with 32 section types, blog, sitemap, landing pages that record each lead's source, 19 editable email templates and an approval workflow (63 REST endpoints).</li>
           <li><strong>HR and payroll SaaS:</strong> built performance reviews, admin console and GST billing (81 tRPC procedures, Postgres RLS), and tested and fixed salary, tax and leave calculations.</li>
@@ -288,7 +288,7 @@
         <ul>
           <li>Built one React Native app for patients, delivery partners and medical stores: prescription upload, ordering, JWT auth.</li>
           <li>Interviewed and hired four developers, set the component structure and API conventions, and led the team.</li>
-          <li>Built an LLM-powered health chatbot and live map-based delivery tracking.</li>
+          <li>Built an LLM chatbot for health questions and live delivery tracking on a map.</li>
         </ul>
         <p class="tech"><b>Tech:</b> React Native, Expo, TypeScript, Redux Toolkit</p>
       </div>
@@ -306,7 +306,7 @@
           </span>
         </div>
         <ul>
-          <li>Built a spaced-repetition flashcard app around my own FSRS-6 scheduler, with no runtime dependencies, and verified it against the reference library with 19,000 generated property-based cases.</li>
+          <li>Built a spaced-repetition flashcard app with my own FSRS-6 scheduler, and checked the scheduler against the reference library on 19,000 generated test cases.</li>
           <li>Added Groq LLM card drafting, idempotent offline sync and rotating refresh tokens with Argon2id.</li>
           <li>390+ tests (Vitest, Playwright) in GitHub Actions against real PostgreSQL, with Lighthouse (100 on accessibility, best practices and SEO) and bundle-size gates; uptime checked every 30 min.</li>
         </ul>
@@ -318,7 +318,7 @@
           <span class="links"><a href="https://github.com/yatharthrathii/build-or-break">github.com/yatharthrathii/build-or-break</a></span>
         </div>
         <ul>
-          <li>Android routine app whose pure-Kotlin engine recomputes the day when a step runs late; 650+ tests in 11 modules.</li>
+          <li>Android routine app that moves the rest of the day when a step runs late. The scheduling code is plain Kotlin; 650+ tests in 11 modules.</li>
         </ul>
       </div>
     </section>

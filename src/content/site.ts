@@ -112,8 +112,8 @@ export const employers: Employer[] = [
           {
             points: [
               "Interviewed and hired four developers for the mobile team, then led them day to day.",
-              "Owned the app's technical direction: component structure, state patterns and API conventions.",
-              "Shipped an LLM-powered chatbot for health queries and live map-based delivery tracking.",
+              "Decided how the team structured components, managed state and called the APIs.",
+              "Built an LLM chatbot for health questions and live delivery tracking on a map.",
             ],
           },
         ],
