@@ -44,7 +44,7 @@ export function Contact({ resumeHref }: { resumeHref: string | null }) {
 
         <div className="mt-24 flex flex-wrap justify-between gap-4 border-t border-white/10 pt-6 text-[13px] text-white/55">
           <p>© {year} {site.name}. Usually building late at night, with too much chai.</p>
-          <p className="font-mono">Built with Next.js 16, React 19 &amp; Tailwind 4 · particles hand-written</p>
+          <p className="font-mono">Built with Next.js 16, React 19 &amp; Tailwind 4</p>
         </div>
       </div>
     </footer>

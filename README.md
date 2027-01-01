@@ -70,7 +70,7 @@ My work history is on the site too. Client projects are described by what they a
 | **Framework** | Next.js 16 (App Router, fully static) and React 19 |
 | **Language** | TypeScript 7 for `tsc`, with the TypeScript 6 API alongside it for ESLint ([the side-by-side setup](https://devblogs.microsoft.com/typescript/announcing-typescript-7-0/)) |
 | **Styling** | Tailwind CSS 4, with the design tokens in `src/app/globals.css` |
-| **Motion** | A hand-written canvas for the portrait, CSS scroll-driven animations for reveals (content still shows without JavaScript), Lenis for smooth scrolling |
+| **Motion** | A canvas for the portrait, CSS scroll-driven animations for reveals (content still shows without JavaScript), Lenis for smooth scrolling |
 | **Type** | Playfair Display, Sora and JetBrains Mono through `next/font` |
 | **Sharing** | An Open Graph image for the site and one for each case study, drawn with `next/og` |
 | **Checks** | GitHub Actions runs lint, typecheck and a production build on every pull request |

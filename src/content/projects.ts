@@ -130,7 +130,7 @@ const recallify: ProjectDetail = {
         {
           label: "Browser",
           title: "Next.js 16 and React 19",
-          text: "Pages, charts and the review screen. The charts are hand-built SVG. The reasoning panel is computed locally with the same scheduler the server runs, so it opens instantly and works offline.",
+          text: "Pages, charts and the review screen. The charts are SVG. The reasoning panel is computed locally with the same scheduler the server runs, so it opens instantly and works offline.",
           tone: "coral",
         },
         {
@@ -389,7 +389,7 @@ const buildOrBreak: ProjectDetail = {
         {
           label: "Data",
           title: "Room and DataStore",
-          text: "Eighteen tables on the device, with hand-written migrations and no destructive fallback.",
+          text: "Eighteen tables on the device, with migrations for every schema change and no destructive fallback.",
           tone: "leaf",
         },
       ],
