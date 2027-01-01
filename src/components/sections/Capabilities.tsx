@@ -13,7 +13,7 @@ export function Capabilities() {
           index="03"
           label="Skills"
           title="What I work with"
-          intro="Laid out the way a request travels: from the screen, through the API, down to the data. Daily tools first."
+          intro="What I work with, from the screen to the API to the database."
         />
 
         <ol className="border-t border-ink/15">

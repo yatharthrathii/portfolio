@@ -9,7 +9,7 @@ const recallify: ProjectDetail = {
   kind: "Web · Full-stack",
   tagline: "A flashcard scheduler that shows its work.",
   intro:
-    "I kept forgetting what I studied a week later. Spaced repetition fixes that, but every app I tried hid the model: a card appears and you are never told why. Recallify schedules each card with FSRS and puts the reasoning on the screen.",
+    "I kept forgetting what I studied a week later. Spaced repetition helps with that, but the apps I tried never told me why a card was due. Recallify schedules each card with FSRS and shows you the reason.",
   card: {
     why: "I kept forgetting what I studied a week later.",
     what: "A flashcard app that schedules every card with FSRS and shows its reasoning: each card's forgetting curve, why it is due today, and a model fitted to your own reviews.",
@@ -50,9 +50,9 @@ const recallify: ProjectDetail = {
       kind: "prose",
       title: "The problem",
       paragraphs: [
-        "Every spaced repetition app has a memory model inside it. Most show you a due count and a button, and keep the model to themselves.",
-        "That bothered me as a user and as an engineer. If an app decides I should see a card again in eleven days, I want to know what it thinks my memory looks like, and whether it is right about me.",
-        "So the rule for Recallify was simple: the scheduler is visible everywhere, and nothing is claimed that the code does not do.",
+        "Every spaced repetition app has a memory model inside it, but most of them only show you a due count and a button.",
+        "That bothered me. If an app decides I should see a card again in eleven days, I want to know what it thinks my memory looks like, and whether it is right about me.",
+        "So in Recallify you can always open a card and see how the scheduler got its date.",
       ],
     },
     {
@@ -69,7 +69,7 @@ const recallify: ProjectDetail = {
         },
         {
           title: "What a retention target costs",
-          text: "Asking to remember 95% instead of 90% is not free. The settings slider shows the daily reviews each target implies, before you save it.",
+          text: "Remembering 95% instead of 90% means more reviews. The settings slider shows how many a day, before you save it.",
         },
         {
           title: "A model fitted to you",
@@ -164,16 +164,16 @@ const recallify: ProjectDetail = {
       title: "Decisions I would defend",
       items: [
         {
-          decision: "Build the algorithm. Use the library as the judge.",
+          decision: "I built the algorithm and used the library only to check it.",
           why: "I wanted to be able to explain every number on the screen, so I built FSRS-6 from the published formulas. The established library is only a test dependency: 19,000 generated review histories run through both, and the results must agree to six decimal places. Property tests cover the rules that must always hold.",
         },
         {
-          decision: "The log is the truth. Card state is a cache.",
+          decision: "Reviews are never edited.",
           why: "Each review is stored once and never edited, with the memory state before and after. If a card's cached state is ever wrong, replaying the log rebuilds it. It also made offline sync simple: the review id is created on the device, so sending the same answer twice cannot apply it twice.",
         },
         {
           decision: "The optimizer does not promise less studying.",
-          why: "On simulated learners, fitting the model cut calibration error from 0.031 to 0.017. A slow forgetter got 27% fewer daily reviews, but a fast forgetter got 48% more. The app shows that comparison before you adopt anything, because a more accurate schedule is the honest goal.",
+          why: "On simulated learners, fitting the model cut calibration error from 0.031 to 0.017. A slow forgetter got 27% fewer daily reviews, but a fast forgetter got 48% more. So the app shows you the comparison before you switch.",
         },
         {
           decision: "Keep gradient descent out of the browser.",
@@ -191,12 +191,12 @@ const recallify: ProjectDetail = {
     },
     {
       kind: "list",
-      title: "How it is kept honest",
+      title: "How I test it",
       items: [
         "CI runs five jobs on every push: lint and typecheck with zero warnings, unit tests, integration tests against a real PostgreSQL, end-to-end tests on the production build, and Lighthouse.",
         "The scheduler and the optimizer must stay at 100% test coverage.",
         "Bundle size budgets fail the build: 9 kB for the scheduler and 500 kB for the web client.",
-        "Lighthouse scores 100 for accessibility, best practices and SEO. Performance sits at 85 to 87, and that gap is written down rather than hidden.",
+        "Lighthouse scores 100 for accessibility, best practices and SEO. Performance is at 85 to 87.",
         "An uptime check calls the API's health endpoint every 30 minutes.",
       ],
     },
@@ -231,7 +231,7 @@ const buildOrBreak: ProjectDetail = {
   kind: "Android · Kotlin",
   tagline: "A routine app that moves with you when the day goes wrong.",
   intro:
-    "One late start used to throw off my whole day. Every routine app I tried assumed the plan would hold. build-or-break recomputes the rest of the day when you run late, and treats an alarm that does not ring as a bug to be measured.",
+    "One late start used to throw off my whole day. The routine apps I tried could not handle that. build-or-break works out the rest of the day again when you run late, and keeps a record of whether each alarm really rang.",
   card: {
     why: "One late start used to throw off my whole day.",
     what: "A routine app that recomputes the rest of your day when you run late, and measures whether its alarms actually rang. No account, no server, no internet permission.",
@@ -276,9 +276,9 @@ const buildOrBreak: ProjectDetail = {
       kind: "prose",
       title: "The problem",
       paragraphs: [
-        "A routine is a chain. Wake at 6:15, gym at 6:45, shower fifteen minutes after the gym. Miss the first link and every reminder after it is wrong.",
-        "Most routine apps treat each reminder as a separate alarm, so a late morning leaves you with a day of alarms for things you can no longer do on time. I wanted the plan to bend instead of break.",
-        "I also wanted alarms I could trust. On Android, whether an alarm rings on time depends on permissions, battery settings and the phone's manufacturer. An app that simply assumes it worked is guessing.",
+        "Say I wake at 6:15, go to the gym at 6:45 and shower fifteen minutes after that. If I wake up late, every reminder after it is wrong.",
+        "Most routine apps treat each reminder as a separate alarm, so a late morning leaves you with a day of alarms for things you can no longer do on time. I wanted the rest of the plan to move with me.",
+        "I also wanted alarms I could trust. On Android, whether an alarm rings on time depends on permissions, battery settings and the phone's manufacturer. So the app has to check whether it really rang.",
       ],
     },
     {
@@ -322,11 +322,11 @@ const buildOrBreak: ProjectDetail = {
         },
         {
           title: "A weekly review in words",
-          text: "Instead of a wall of charts, the app writes what happened this week: whether the plan is too big, a reminder is badly timed, or a step keeps getting skipped.",
+          text: "The app writes what happened this week in plain sentences: whether the plan is too big, a reminder is badly timed, or a step keeps getting skipped.",
         },
         {
           title: "Goals with a pace line",
-          text: "Track a number, a count, a duration or consistency. A seven-day average smooths the noise, and a pace line shows whether you will reach the target date.",
+          text: "Track a number, a count, a duration or consistency. It shows a seven-day average, and a pace line tells you whether you will reach the target date.",
         },
         {
           title: "Your data stays on the phone",
@@ -337,12 +337,12 @@ const buildOrBreak: ProjectDetail = {
     {
       kind: "gallery",
       title: "On the screen",
-      intro: "Screenshots from the app. The look is deliberate: a printed schedule board, square corners, one signal colour.",
+      intro: "Screenshots from the app. I wanted it to look like a printed schedule board, so it has square corners and one bright colour.",
       images: [
         {
           src: "/images/projects/build-or-break-today.webp",
           alt: "The Today screen with the next step, its actions and the day's timeline.",
-          caption: "Today. One step at a time, with the four things you can do about it.",
+          caption: "Today. The next step, and the four things you can do with it.",
           width: 600,
           height: 1333,
           phone: true,
@@ -360,7 +360,7 @@ const buildOrBreak: ProjectDetail = {
     {
       kind: "flow",
       title: "How it fits together",
-      intro: "The rule behind the whole app: the plan is stored, what happened is stored, and the day is computed. The resolved schedule is never saved, so it can never disagree with the plan.",
+      intro: "The app stores the plan and what actually happened, and works out the day from those two. The final schedule is never saved, so it always matches the plan.",
       steps: [
         {
           label: "Interface",
@@ -400,23 +400,23 @@ const buildOrBreak: ProjectDetail = {
       items: [
         {
           decision: "Never store the resolved day.",
-          why: "The timeline is recomputed on every read, from the plan and from what actually happened. It costs a little CPU and removes a whole class of bugs where a saved schedule drifts away from the plan.",
+          why: "The timeline is recomputed on every read, from the plan and from what actually happened. It uses a little more CPU, but there is no saved schedule that can go out of date.",
         },
         {
           decision: "The snooze preview runs the real thing twice.",
-          why: "To show what a snooze will move, the app resolves the day with and without it and compares the two. The preview cannot disagree with what happens, because it is what happens.",
+          why: "To show what a snooze will move, the app resolves the day with and without it and compares the two. So the preview always matches what happens.",
         },
         {
           decision: "Rescheduling never cancels everything first.",
           why: "Cancelling every alarm and adding them back leaves a moment where an alarm due right then does not exist. Instead each alarm is reconciled one by one, and running it twice changes nothing.",
         },
         {
-          decision: "Assume nothing about the phone.",
+          decision: "Every phone blocks alarms in its own way.",
           why: "Alarm delivery degrades in four tiers, from a full-screen alarm down to in-app only, detected at runtime. A reliability screen names what is blocking the best tier and links to the right setting, including the autostart screens of seven phone makers.",
         },
         {
-          decision: "Measure delivery instead of claiming it.",
-          why: "Every scheduled alarm writes a row: when it was due, when it fired, and on which device and tier. Late and missed are counted separately, so reliability is a real number.",
+          decision: "Every alarm is logged.",
+          why: "Every scheduled alarm writes a row: when it was due, when it fired, and on which device and tier. Late and missed are counted separately, so I can see how reliable it really is.",
         },
         {
           decision: "Survive reboots, updates and clock changes.",
@@ -426,7 +426,7 @@ const buildOrBreak: ProjectDetail = {
     },
     {
       kind: "list",
-      title: "How it is kept honest",
+      title: "How I test it",
       items: [
         "654 tests across 63 files. The engine's suite is required to stay under one second.",
         "Compiler warnings and lint warnings fail the build.",

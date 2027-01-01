@@ -21,13 +21,13 @@ export const hero = {
   frontend: {
     label: "Frontend",
     title: "Interfaces",
-    body: "I love building UI people enjoy using: booking funnels, dashboards and design systems that feel fast.",
+    body: "I like building UI that is fast and easy to use. Mostly booking pages, dashboards and design systems.",
     stack: ["Next.js", "React", "TanStack Query", "Tailwind", "React Native"],
   },
   backend: {
     label: "Backend",
     title: "systems",
-    body: "APIs, supplier integrations and background jobs that say so when something breaks, instead of failing silently.",
+    body: "I build APIs, supplier integrations and background jobs, and I make sure errors show up instead of getting lost.",
     stack: ["NestJS", "PostgreSQL", "Prisma", "Redis", "Zod"],
   },
   facts: [
@@ -161,7 +161,7 @@ export const stack = [
 ] as const;
 
 export const principles = [
-  { title: "Foundations before frameworks.", body: "Strong JavaScript turns every new library into a few days of reading, not months of guessing." },
-  { title: "Failures should be visible.", body: "An empty list and a failed request must never look the same, to the user or to the team." },
-  { title: "One source of truth.", body: "If the client and the server can disagree about a rule, eventually they will. Share it instead." },
+  { title: "Basics first.", body: "When the JavaScript is clear, learning a new library is much easier." },
+  { title: "Show the error.", body: "A failed request should never look like an empty list. The user should know, and so should we." },
+  { title: "Write a rule once.", body: "If the client and the server each keep their own copy of a rule, one day they will not match. So I share one copy." },
 ] as const;

@@ -32,7 +32,7 @@ export function Projects() {
         index="02"
         label="Projects"
         title="Built for myself, at night"
-        intro="Both of these started as a problem I had. Neither needed a client to be worth finishing. Open one for the full story."
+        intro="I made both of these because I needed them myself. Open one to see how it works."
       />
 
       <div className="grid gap-6 lg:grid-cols-[1.35fr_1fr]">
