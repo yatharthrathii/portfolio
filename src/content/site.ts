@@ -31,9 +31,9 @@ export const hero = {
     stack: ["NestJS", "PostgreSQL", "Prisma", "Redis", "Zod"],
   },
   facts: [
-    "Open to full-stack & backend roles",
     "Associate Software Engineer at Codevibe Technology",
-    "~1 year in production · ex-Team Lead",
+    "~1 year in production",
+    "Ex-Team Lead, mobile",
   ],
 } as const;
 

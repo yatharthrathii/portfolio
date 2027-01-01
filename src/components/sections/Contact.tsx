@@ -17,7 +17,7 @@ export function Contact({ resumeHref }: { resumeHref: string | null }) {
         </Reveal>
         <Reveal>
           <p className="mt-6 max-w-[46ch] text-lg font-light text-white/60">
-            I&apos;m open to full-stack and backend roles. Email is the fastest way to reach me.
+            Email is the fastest way to reach me.
           </p>
         </Reveal>
         <Reveal className="mt-10 flex flex-wrap items-center gap-3">
