@@ -261,12 +261,12 @@
         </div>
         <ul>
           <li><strong>Booking website:</strong> built most of the flight and hotel booking UI and co-built the NestJS API for a travel company's first online booking channel, live since Aug 2026.</li>
-          <li><strong>Payment failure root cause:</strong> a live booking was charged ₹69,038 with no ticket issued; traced it to a stale supplier fare reference, wrote the RCA and shipped the fix with regression tests.</li>
+          <li><strong>Payment failure root cause:</strong> traced a payment that went through without a confirmed booking to a stale fare reference, wrote the RCA and shipped the fix with regression tests.</li>
           <li><strong>Cancellations and holds:</strong> built full and partial cancellation, polling the supplier with backoff (5 min to 6 h) as it has no webhook, plus seat and price holds.<br /><span class="out"><b>Outcome:</b> travellers see "cancelled" only after the airline confirms, and two buyers can no longer hold the same seat.</span></li>
           <li><strong>Payments and reliability:</strong> fixed round trips refunding the full fare after one leg ticketed, built pay-then-hold refunds where only "book" or "refund" can win, and put 10 scheduled jobs behind one on/off switch with an audit trail.</li>
           <li><strong>Staff tools:</strong> 7 backend modules (47 REST endpoints), incl. the admin bookings console, abandoned-booking recovery by WhatsApp and email, and lock-screen call alerts on the staff PWA.</li>
-          <li><strong>B2B travel CMS (live):</strong> page editor with 32 section types, blog, landing pages that record each lead's source, 19 editable email templates and an approval workflow (63 REST endpoints).<br /><span class="out"><b>Outcome:</b> shipped the blog, landing pages, sitemap and emails the client contract had listed as missing.</span></li>
-          <li><strong>HR and payroll SaaS:</strong> built performance reviews, admin console and GST billing (81 tRPC procedures, Postgres RLS); testing fixed ₹0 TDS for all staff, paid leave cut as unpaid, a cross-tenant takeover and a role escalation.</li>
+          <li><strong>B2B travel CMS (live):</strong> page editor with 32 section types, blog, sitemap, landing pages that record each lead's source, 19 editable email templates and an approval workflow (63 REST endpoints).</li>
+          <li><strong>HR and payroll SaaS:</strong> built performance reviews, admin console and GST billing (81 tRPC procedures, Postgres RLS), and tested and fixed salary, tax and leave calculations.</li>
           <li><strong>Testing:</strong> 150+ test files (1,200+ cases in the booking platform) and 28 database migrations across three products.</li>
         </ul>
         <p class="tech"><b>Tech:</b> TypeScript, Node.js, NestJS, Next.js, React, tRPC, PostgreSQL, Prisma, Drizzle ORM, Redis, Zod, Docker</p>
@@ -306,7 +306,7 @@
           </span>
         </div>
         <ul>
-          <li>Built a spaced-repetition flashcard app: wrote the FSRS-6 scheduling algorithm by hand, with no runtime dependencies, and verified it against the reference library with 19,000 generated property-based cases.</li>
+          <li>Built a spaced-repetition flashcard app around my own FSRS-6 scheduler, with no runtime dependencies, and verified it against the reference library with 19,000 generated property-based cases.</li>
           <li>Added Groq LLM card drafting, idempotent offline sync and rotating refresh tokens with Argon2id.</li>
           <li>390+ tests (Vitest, Playwright) in GitHub Actions against real PostgreSQL, with Lighthouse (100 on accessibility, best practices and SEO) and bundle-size gates; uptime checked every 30 min.</li>
         </ul>

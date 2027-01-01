@@ -40,7 +40,7 @@ const recallify: ProjectDetail = {
     height: 1000,
   },
   numbers: [
-    { value: "FSRS-6", label: "written by hand, with no scheduling library at runtime" },
+    { value: "FSRS-6", label: "built from the published formulas, with no scheduling library at runtime" },
     { value: "19,000", label: "generated cases checked against the reference implementation, agreeing to six decimal places" },
     { value: "100%", label: "test coverage required on the scheduler and the optimizer" },
     { value: "300+", label: "automated tests: unit, property, integration and end to end" },
@@ -164,8 +164,8 @@ const recallify: ProjectDetail = {
       title: "Decisions I would defend",
       items: [
         {
-          decision: "Write the algorithm by hand. Use the library as the judge.",
-          why: "I wanted to be able to explain every number on the screen, so I wrote FSRS-6 from the published formulas. The established library is only a test dependency: 19,000 generated review histories run through both, and the results must agree to six decimal places. Property tests cover the rules that must always hold.",
+          decision: "Build the algorithm. Use the library as the judge.",
+          why: "I wanted to be able to explain every number on the screen, so I built FSRS-6 from the published formulas. The established library is only a test dependency: 19,000 generated review histories run through both, and the results must agree to six decimal places. Property tests cover the rules that must always hold.",
         },
         {
           decision: "The log is the truth. Card state is a cache.",
